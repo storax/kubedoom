@@ -1,3 +1,11 @@
+# 0.7.0
+* New image ghcr.io/gregbarasch/kubedoom:0.7.0
+* Update kubernetes to 1.37.4
+* Update to Debian 13 and Go 1.27
+* Get the shareware game file from Debian, since the old download is gone
+* Fix a crash when a sound plays with newer versions of SDL
+* Only build for amd64
+
 # 0.6.0
 * New image ghcr.io/storax/kubedoom:0.6.0
 * Latest image available as ghcr.io/storax/kubedoom:latest.
