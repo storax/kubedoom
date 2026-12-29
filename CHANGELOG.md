@@ -1,5 +1,5 @@
 # 0.7.0
-* New image ghcr.io/gregbarasch/kubedoom:0.7.0
+* New image ghcr.io/storax/kubedoom:0.7.0
 * Update kubernetes to 1.37.4
 * Update to Debian 13 and Go 1.27
 * Get the shareware game file from Debian, since the old download is gone
