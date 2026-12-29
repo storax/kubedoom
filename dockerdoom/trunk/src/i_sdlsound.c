@@ -241,11 +241,18 @@ static void ExpandSoundData_SDL(byte *data,
                           AUDIO_U8, 1, samplerate,
                           mixer_format, mixer_channels, mixer_freq))
     {
-        convertor.buf = destination->abuf;
+        // SDL can need more room to work in than the final sound takes up,
+        // so convert it in a separate buffer.
+
         convertor.len = length;
+        convertor.buf = calloc(convertor.len, convertor.len_mult);
+        assert(convertor.buf != NULL);
         memcpy(convertor.buf, data, length);
 
         SDL_ConvertAudio(&convertor);
+
+        memcpy(destination->abuf, convertor.buf, expanded_length);
+        free(convertor.buf);
     }
     else
     {
