@@ -30,5 +30,7 @@ RUN sed -i 's/^Components: main$/Components: main non-free/' /etc/apt/sources.li
 COPY --from=registry.k8s.io/kubectl:v1.37.4 /bin/kubectl /usr/bin/kubectl
 COPY --from=build-kubedoom /kubedoom /usr/bin/kubedoom
 COPY --from=build-doom /usr/local/games/psdoom /usr/local/games/psdoom
+# Draw without OpenGL. There's no graphics card, so it would use a lot of CPU
+ENV SDL_RENDER_DRIVER=software SDL_FRAMEBUFFER_ACCELERATION=0
 WORKDIR /root
 ENTRYPOINT ["/usr/bin/kubedoom"]
